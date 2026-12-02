@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::*;
 use std::env;
 use std::fs::File;
 use std::io::prelude::*;
@@ -43,6 +43,13 @@ fn main() {
                 Some(_) => tallies.insert(&contents[i..], tallies.get(&contents[i..]).unwrap() + 1),
             };
         }
-        println!("{:#?}", tallies);
+        let mut tallies: Vec<(&str, i32)> = tallies.into_iter().collect();
+        tallies.sort_by(|a, b| b.1.cmp(&a.1));
+        let ids_by_frequency_descending: Vec<&str> = tallies.into_iter().map(|(name, _)| name).collect();
+        let mut product: i32 = 1;
+        for i in 0..3 {
+            product *= ids_by_frequency_descending[i].parse::<i32>().unwrap();
+        }
+        println!("{}", product);
     }
 }
