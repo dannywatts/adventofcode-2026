@@ -1,4 +1,5 @@
 use std::env;
+use std::fs::File;
 use std::path::Path;
 
 fn main() {
@@ -16,6 +17,9 @@ fn main() {
         eprintln!("Please specify one input file as an argument.");
     } else {
         let path: &Path = Path::new(&args[1]);
-        println!("{}", path.display());
+        let mut file: File = match File::open(&path) {
+            Err(why) => panic!("Couldn't open {}: {}", path.display(), why),
+            Ok(file) => file,
+        };
     }
 }
