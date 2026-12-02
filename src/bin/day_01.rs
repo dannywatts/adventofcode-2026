@@ -1,4 +1,5 @@
 use std::env;
+use std::path::Path;
 
 fn main() {
     /* 1. Read input file. (Bonus: Take filename as parameter.)
@@ -14,6 +15,7 @@ fn main() {
     if args.len() != 2 {
         eprintln!("Please specify one input file as an argument.");
     } else {
-        println!("{}", args[1]);
+        let path = Path::new(&args[1]);
+        println!("{}", path.display());
     }
 }
