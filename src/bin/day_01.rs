@@ -27,6 +27,15 @@ fn main() {
             Err(why) => panic!("Couldn't read {}: {}", path.display(), why),
             Ok(_) => (),
         }
-        println!("{}", contents);
+        let mut ids: Vec<&str> = Vec::new();
+        let mut i: usize = 0;
+        while contents[i..].find('\n') != None {
+            ids.push(&contents[i..i + contents[i..].find('\n').unwrap()]);
+            i += contents[i..].find('\n').unwrap() + 1;
+        }
+        if contents.len() - i > 0 {
+            ids.push(&contents[i..]);
+        }
+        println!("{:?}", ids);
     }
 }
