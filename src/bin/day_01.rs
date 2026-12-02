@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::env;
 use std::fs::File;
 use std::io::prelude::*;
@@ -27,15 +28,21 @@ fn main() {
             Err(why) => panic!("Couldn't read {}: {}", path.display(), why),
             Ok(_) => (),
         }
-        let mut ids: Vec<&str> = Vec::new();
+        let mut tallies: HashMap<&str, i32> = HashMap::new();
         let mut i: usize = 0;
         while contents[i..].find('\n') != None {
-            ids.push(&contents[i..i + contents[i..].find('\n').unwrap()]);
+            match tallies.get(&contents[i..i + contents[i..].find('\n').unwrap()]) {
+                None => tallies.insert(&contents[i..i + contents[i..].find('\n').unwrap()], 1),
+                Some(_) => tallies.insert(&contents[i..i + contents[i..].find('\n').unwrap()], tallies.get(&contents[i..i + contents[i..].find('\n').unwrap()]).unwrap() + 1),
+            };
             i += contents[i..].find('\n').unwrap() + 1;
         }
         if contents.len() - i > 0 {
-            ids.push(&contents[i..]);
+            match tallies.get(&contents[i..]) {
+                None => tallies.insert(&contents[i..], 1),
+                Some(_) => tallies.insert(&contents[i..], tallies.get(&contents[i..]).unwrap() + 1),
+            };
         }
-        println!("{:?}", ids);
+        println!("{:#?}", tallies);
     }
 }
