@@ -1,5 +1,6 @@
 use std::env;
 use std::fs::File;
+use std::io::prelude::*;
 use std::path::Path;
 
 fn main() {
@@ -21,5 +22,11 @@ fn main() {
             Err(why) => panic!("Couldn't open {}: {}", path.display(), why),
             Ok(file) => file,
         };
+        let mut contents: String = String::new();
+        match file.read_to_string(&mut contents) {
+            Err(why) => panic!("Couldn't read {}: {}", path.display(), why),
+            Ok(_) => (),
+        }
+        println!("{}", contents);
     }
 }
