@@ -1,3 +1,10 @@
 fn main() {
-    println!("Hello, world!");
+    /* 1. Read input file. (Bonus: Take filename as parameter.)
+     * 2. Parse through input file line by line and tally each ID's occurences
+          using the Rust equivalent of a map in Java or a dictionary in Python.
+     * 3. Starting with the first tally as the largest, iterate through each
+          unique ID's tally and compare it to the current largest. If the ID's
+          tally is larger than the current largest, replace it with the new ID's
+          tally and save the new most common ID.
+       4. Output the most common ID. */
 }
