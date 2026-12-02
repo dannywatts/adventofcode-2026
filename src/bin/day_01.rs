@@ -15,7 +15,7 @@ fn main() {
     if args.len() != 2 {
         eprintln!("Please specify one input file as an argument.");
     } else {
-        let path = Path::new(&args[1]);
+        let path: &Path = Path::new(&args[1]);
         println!("{}", path.display());
     }
 }
