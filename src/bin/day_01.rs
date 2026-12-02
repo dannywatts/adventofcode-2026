@@ -11,6 +11,9 @@ fn main() {
      * 4. Output the most common ID. */
 
     let args: Vec<String> = env::args().collect();
-
-    println!("{:?}", args);
+    if args.len() != 2 {
+        eprintln!("Please specify one input file as an argument.");
+    } else {
+        println!("{}", args[1]);
+    }
 }
