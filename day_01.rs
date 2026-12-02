@@ -1,3 +1,5 @@
+use std::env;
+
 fn main() {
     /* 1. Read input file. (Bonus: Take filename as parameter.)
      * 2. Parse through input file line by line and tally each ID's occurences
@@ -7,4 +9,8 @@ fn main() {
           tally is larger than the current largest, replace it with the new ID's
           tally and save the new most common ID.
        4. Output the most common ID. */
+
+       let args: Vec<String> = env::args().collect();
+
+       println!("{:?}", args);
 }
