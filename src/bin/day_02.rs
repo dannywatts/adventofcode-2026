@@ -15,6 +15,17 @@ fn main() {
             Err(why) => panic!("Couldn't read {}: {}", path.display(), why),
             Ok(_) => (),
         };
-        println!("{}", contents);
+        if &contents[contents.len() - 1..] == "\n" {
+            contents = contents[..contents.len() - 1].to_string();
+        }
+        let mut distance_travelled: usize = 0;
+        let waypoint_pattern: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
+        for c in contents.chars() {
+            distance_travelled += 1;
+            while waypoint_pattern[distance_travelled % 6] != c {
+                distance_travelled += 1;
+            }
+        }
+        println!("{}", distance_travelled);
     }
 }
