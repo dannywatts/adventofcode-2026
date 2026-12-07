@@ -39,7 +39,7 @@ fn main() {
                     // Rather than in part 1 where we looked to the right for
                     // the second point, we must scan the region to the right
                     // and below the first point for the second point in part 2.
-                    for k in i + 1..forest.len() {
+                    for k in i..forest.len() {
                         for l in j + 1..forest.get(k).unwrap().len() {
                             if *forest.get(k).unwrap().get(l).unwrap() {
                                 // Found second point
@@ -50,7 +50,6 @@ fn main() {
                                 match forest.get(i + column_delta) {
                                     None => (),
                                     Some(third_row) => {
-                                        println!("j = {}, row_delta = {}", j, row_delta);
                                         if j >= row_delta {
                                             match third_row.get(j - row_delta) {
                                                 None => (),
@@ -66,6 +65,11 @@ fn main() {
                                                                         Some(fourth_tree) => {
                                                                             if *fourth_tree {
                                                                                 // Found fourth tree, therefore there is a full square
+                                                                                println!("first = ({}, {})", i, j);
+                                                                                println!("second = ({}, {}), row_delta = {}, column_delta = {}", k, l, row_delta, column_delta);
+                                                                                println!("third = ({}, {})", i + column_delta, j - row_delta);
+                                                                                println!("fourth = ({}, {})", k + column_delta, l - row_delta);
+                                                                                println!();
                                                                                 num_squares += 1;
                                                                             }
                                                                         }
