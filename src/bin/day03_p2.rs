@@ -65,11 +65,6 @@ fn main() {
                                                                         Some(fourth_tree) => {
                                                                             if *fourth_tree {
                                                                                 // Found fourth tree, therefore there is a full square
-                                                                                println!("first = ({}, {})", i, j);
-                                                                                println!("second = ({}, {}), row_delta = {}, column_delta = {}", k, l, row_delta, column_delta);
-                                                                                println!("third = ({}, {})", i + column_delta, j - row_delta);
-                                                                                println!("fourth = ({}, {})", k + column_delta, l - row_delta);
-                                                                                println!();
                                                                                 num_squares += 1;
                                                                             }
                                                                         }
