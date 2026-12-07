@@ -31,5 +31,30 @@ fn main() {
         if forest.last().unwrap().len() == 0 {
             forest.remove(forest.len() - 1);
         }
+        let mut num_squares: i32 = 0;
+        for i in 0..forest.len() {
+            for j in 0..forest.get(i).unwrap().len() {
+                if *forest.get(i).unwrap().get(j).unwrap() {
+                    // Found top left
+                    for k in j + 1..forest.get(i).unwrap().len() {
+                        if *forest.get(i).unwrap().get(k).unwrap() {
+                            // Found top right
+                            // From here, since we know the side length, we can
+                            // use it to query the remaining points.
+                            match forest.get(i + k - j) {
+                                None => (),
+                                Some(row) => {
+                                    if *row.get(j).unwrap() && *row.get(k).unwrap() {
+                                        // Found square
+                                        num_squares += 1;
+                                    }
+                                },
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        println!("{}", num_squares);
     }
 }
