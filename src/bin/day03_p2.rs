@@ -35,23 +35,65 @@ fn main() {
         for i in 0..forest.len() {
             for j in 0..forest.get(i).unwrap().len() {
                 if *forest.get(i).unwrap().get(j).unwrap() {
-                    // Found top left
-                    for k in j + 1..forest.get(i).unwrap().len() {
-                        if *forest.get(i).unwrap().get(k).unwrap() {
-                            // Found top right
-                            // From here, since we know the side length, we can
-                            // use it to query the remaining points.
-                            match forest.get(i + k - j) {
-                                None => (),
-                                Some(row) => {
-                                    if *row.get(j).unwrap() && *row.get(k).unwrap() {
-                                        // Found square
-                                        num_squares += 1;
-                                    }
-                                },
+                    // Found first point
+                    // Rather than in part 1 where we looked to the right for
+                    // the second point, we must scan the region to the right
+                    // and below the first point for the second point in part 2.
+                    for k in i + 1..forest.len() {
+                        for l in j + 1..forest.get(k).unwrap().len() {
+                            if *forest.get(k).unwrap().get(l).unwrap() {
+                                // Found second point
+                                // We can use the row and column deltas to find
+                                // the third and fourth points.
+                                let row_delta: usize = k - i;
+                                let column_delta: usize = l - j;
+                                match forest.get(i + column_delta) {
+                                    None => (),
+                                    Some(third_row) => {
+                                        match third_row.get(j - row_delta) {
+                                            None => (),
+                                            Some (third_tree) => {
+                                                if *third_tree {
+                                                    // Found third tree
+                                                    match forest.get(k + column_delta) {
+                                                        None => (),
+                                                        Some(fourth_row) => {
+                                                            match fourth_row.get(l - row_delta) {
+                                                                None => (),
+                                                                Some(fourth_tree) => {
+                                                                    if *fourth_tree {
+                                                                        // Found fourth tree, therefore there is a full square
+                                                                        num_squares += 1;
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                    }
+                                                }
+                                            },
+                                        }
+                                    },
+                                }
                             }
                         }
                     }
+
+                    // for k in j + 1..forest.get(i).unwrap().len() {
+                    //     if *forest.get(i).unwrap().get(k).unwrap() {
+                    //         // Found top right
+                    //         // From here, since we know the side length, we can
+                    //         // use it to query the remaining points.
+                    //         match forest.get(i + k - j) {
+                    //             None => (),
+                    //             Some(row) => {
+                    //                 if *row.get(j).unwrap() && *row.get(k).unwrap() {
+                    //                     // Found square
+                    //                     num_squares += 1;
+                    //                 }
+                    //             },
+                    //         }
+                    //     }
+                    // }
                 }
             }
         }
