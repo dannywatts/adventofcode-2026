@@ -50,27 +50,32 @@ fn main() {
                                 match forest.get(i + column_delta) {
                                     None => (),
                                     Some(third_row) => {
-                                        match third_row.get(j - row_delta) {
-                                            None => (),
-                                            Some (third_tree) => {
-                                                if *third_tree {
-                                                    // Found third tree
-                                                    match forest.get(k + column_delta) {
-                                                        None => (),
-                                                        Some(fourth_row) => {
-                                                            match fourth_row.get(l - row_delta) {
-                                                                None => (),
-                                                                Some(fourth_tree) => {
-                                                                    if *fourth_tree {
-                                                                        // Found fourth tree, therefore there is a full square
-                                                                        num_squares += 1;
+                                        println!("j = {}, row_delta = {}", j, row_delta);
+                                        if j >= row_delta {
+                                            match third_row.get(j - row_delta) {
+                                                None => (),
+                                                Some (third_tree) => {
+                                                    if *third_tree {
+                                                        // Found third tree
+                                                        match forest.get(k + column_delta) {
+                                                            None => (),
+                                                            Some(fourth_row) => {
+                                                                if l >= row_delta {
+                                                                    match fourth_row.get(l - row_delta) {
+                                                                        None => (),
+                                                                        Some(fourth_tree) => {
+                                                                            if *fourth_tree {
+                                                                                // Found fourth tree, therefore there is a full square
+                                                                                num_squares += 1;
+                                                                            }
+                                                                        }
                                                                     }
                                                                 }
-                                                            }
-                                                        },
+                                                            },
+                                                        }
                                                     }
-                                                }
-                                            },
+                                                },
+                                            }
                                         }
                                     },
                                 }
