@@ -15,6 +15,21 @@ fn main() {
             Err(why) => panic!("Couldn't read {}: {}", path.display(), why),
             Ok(_) => (),
         };
-        println!("{}", contents);
+        let mut forest: Vec<Vec<bool>> = Vec::new();
+        forest.push(Vec::new());
+        for c in contents.chars() {
+            if c == '#' {
+                forest.last_mut().unwrap().push(true);
+            } else if c == '.' {
+                forest.last_mut().unwrap().push(false);
+            } else if c == '\n' {
+                forest.push(Vec::new());
+            } else {
+                panic!("Unexpected character in input file");
+            }
+        }
+        if forest.last().unwrap().len() == 0 {
+            forest.remove(forest.len() - 1);
+        }
     }
 }
