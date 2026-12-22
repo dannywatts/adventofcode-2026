@@ -1,3 +1,4 @@
+use core::num;
 use std::{env, fs::File, io::Read, path::Path};
 
 fn main() {
@@ -18,17 +19,27 @@ fn main() {
             Ok(_) => (),
         }
         
+        let mut num_instructions: usize = 0;
         for line in contents.lines() {
-            for i in 1..=line.len() {
-                let mut chunks: Vec<&str> = Vec::new();
+            'chunk_size: for i in 1..=line.len() {
+                let reference: &str = &line[..i];
+                let mut repeats: bool = true;
                 for j in 0..line.len() / i {
-                    chunks.push(&line[j * i..(j + 1) * i]);
+                    if &line[j * i..(j + 1) * i] != reference {
+                        repeats = false;
+                    }
                 }
                 if line.len() % i != 0 {
-                    chunks.push(&line[line.len() - line.len() % i..]);
+                    if &line[line.len() - line.len() % i..] != &reference[..line.len() % i] {
+                        repeats = false;
+                    }
                 }
-                println!("{:?}", chunks);
+                if repeats {
+                    num_instructions += i;
+                    break 'chunk_size;
+                }
             }
         }
+        println!("{}", num_instructions);
     }
 }
