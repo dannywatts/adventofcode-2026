@@ -18,6 +18,17 @@ fn main() {
             Ok(_) => (),
         }
         
-        println!("{}", contents);
+        for line in contents.lines() {
+            for i in 1..=line.len() {
+                let mut chunks: Vec<&str> = Vec::new();
+                for j in 0..line.len() / i {
+                    chunks.push(&line[j * i..(j + 1) * i]);
+                }
+                if line.len() % i != 0 {
+                    chunks.push(&line[line.len() - line.len() % i..]);
+                }
+                println!("{:?}", chunks);
+            }
+        }
     }
 }
