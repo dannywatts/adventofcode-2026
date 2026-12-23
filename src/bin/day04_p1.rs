@@ -21,15 +21,15 @@ fn main() {
         let mut num_instructions: usize = 0;
         for line in contents.lines() {
             'chunk_size: for i in 1..=line.len() {
-                let reference: &str = &line[..i];
+                let mut reference: String = String::from(&line[..i]);
                 let mut repeats: bool = true;
                 for j in 0..line.len() / i {
-                    if !are_chunks_equal(&line[j * i..(j + 1) * i], reference) {
+                    if !are_chunks_equal(&mut reference, &line[j * i..(j + 1) * i]) {
                         repeats = false;
                     }
                 }
                 if line.len() % i != 0 {
-                    if !are_chunks_equal(&line[line.len() - line.len() % i..], &reference[..line.len() % i]) {
+                    if !are_chunks_equal(&mut reference, &line[line.len() - line.len() % i..]) {
                         repeats = false;
                     }
                 }
@@ -43,12 +43,19 @@ fn main() {
     }
 }
 
-fn are_chunks_equal(chunk1: &str, chunk2: &str) -> bool {
+fn are_chunks_equal(chunk1: &mut String, chunk2: &str) -> bool {
     let mut equal: bool = true;
     for i in 0..cmp::min(chunk1.len(), chunk2.len()) {
+        // 1) ? ? => true
+        // 2) x ? => true
+        // 3) ? x => true, chunk1 = x
+        // 4) x x => normal comparison
         if &chunk1[i..i + 1] != "?" && &chunk2[i..i + 1] != "?" && chunk1[i..i + 1] != chunk2[i..i + 1] {
             equal = false;
             break;
+        } else if &chunk1[i..i + 1] == "?" && &chunk2[i..i + 1] != "?" {
+            // assign current char of chunk2 to current position in chunk1
+            *chunk1 = chunk1[..i].to_string() + &chunk2[i..i + 1] + &chunk1[i + 1..];
         }
     }
     return equal;
