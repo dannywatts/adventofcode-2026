@@ -1,5 +1,4 @@
-use core::num;
-use std::{env, fs::File, io::Read, path::Path};
+use std::{cmp, env, fs::File, io::Read, path::Path};
 
 fn main() {
     let args: Vec<String> = env::args().collect();
@@ -25,12 +24,12 @@ fn main() {
                 let reference: &str = &line[..i];
                 let mut repeats: bool = true;
                 for j in 0..line.len() / i {
-                    if &line[j * i..(j + 1) * i] != reference {
+                    if !are_chunks_equal(&line[j * i..(j + 1) * i], reference) {
                         repeats = false;
                     }
                 }
                 if line.len() % i != 0 {
-                    if &line[line.len() - line.len() % i..] != &reference[..line.len() % i] {
+                    if !are_chunks_equal(&line[line.len() - line.len() % i..], &reference[..line.len() % i]) {
                         repeats = false;
                     }
                 }
@@ -42,4 +41,15 @@ fn main() {
         }
         println!("{}", num_instructions);
     }
+}
+
+fn are_chunks_equal(chunk1: &str, chunk2: &str) -> bool {
+    let mut equal: bool = true;
+    for i in 0..cmp::min(chunk1.len(), chunk2.len()) {
+        if &chunk1[i..i + 1] != "?" && &chunk2[i..i + 1] != "?" && chunk1[i..i + 1] != chunk2[i..i + 1] {
+            equal = false;
+            break;
+        }
+    }
+    return equal;
 }
